@@ -21,7 +21,12 @@ You must see `"status": "green"`.
 
 #### Filebeat
 
-First go into the filebeat directory. You will find filebeat-compose.yml there.
+First go into the filebeat directory. First thing to do is to make `root` owner of the file `filebeat/filebeat.yml` (just a quirk filebeats requires) 
+```
+cd filebeat
+sudo chown -R root filebeat/filebeat.yml
+```
+Now, you will find filebeat-compose.yml here.
 
 You need to mount the <mark>folder of your logs files</mark> to <mark>/var/log/app:ro</mark> of the container.
 
