@@ -1,0 +1,17 @@
+filebeat.inputs:
+- type: log
+  enabled: true
+  paths:
+    - /var/log/app/*.log
+  fields:
+    app: app
+    environment: production
+  fields_under_root: true
+  processors:
+    - add_tags:
+        tags: ["filter"]
+
+output.logstash:
+  hosts: ["localhost:5044"]
+
+logging.level: info
